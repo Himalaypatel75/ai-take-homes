@@ -1,0 +1,21 @@
+{
+  "_user_preview": "## New report\ntype: Bug\ntitle: Password-reset emails delayed 20-30 minutes when many resets are requested in a short window\nproblem: During a batch onboarding of 23 new hires, HR sent the \"set up your account\" email at 9am and roughly twenty-three people clicked \"reset password\" within the same ten minutes; a substantial share of those reset emails arrived only 20-30 minutes later instead of promp",
+  "data": {
+    "confidence": 0.89,
+    "match_key": "PROJ-142",
+    "reason": "Same defect: password-reset emails queueing behind bulk/peak notification traffic, producing a 20-30 minute delay that self-resolves (no permanent lockout), with single off-peak resets arriving instantly. The new report's trigger (a burst of ~23 resets during morning onboarding) and failure mode (late-but-eventual delivery) match PROJ-142's queue-behind-bulk-sends-during-morning-peak scope; the ask to be added to the notify list is a follow-up on the same fix, not a separate defect. BB-0003 is an unrelated search-index staleness issue. Minor hesitation: PROJ-142's description also mentions repeat requests invalidating earlier tokens, which this customer did not report, but that is an additional symptom of the same queueing defect rather than a different root cause.",
+    "verdict": "duplicate"
+  },
+  "model": "claude-opus-5",
+  "pipeline_version": "1.4.0",
+  "provider": "claude_cli",
+  "purpose": "dedupe",
+  "raw_text": "{\"verdict\":\"duplicate\",\"match_key\":\"PROJ-142\",\"confidence\":0.89,\"reason\":\"Same defect: password-reset emails queueing behind bulk/peak notification traffic, producing a 20-30 minute delay that self-resolves (no permanent lockout), with single off-peak resets arriving instantly. The new report's trigger (a burst of ~23 resets during morning onboarding) and failure mode (late-but-eventual delivery) match PROJ-142's queue-behind-bulk-sends-during-morning-peak scope; the ask to be added to the notify list is a follow-up on the same fix, not a separate defect. BB-0003 is an unrelated search-index staleness issue. Minor hesitation: PROJ-142's description also mentions repeat requests invalidating earlier tokens, which this customer did not report, but that is an additional symptom of the same queueing defect rather than a different root cause.\"}",
+  "usage": {
+    "cache_creation_input_tokens": 3248,
+    "cache_read_input_tokens": 13015,
+    "cost_usd": 0.0529745,
+    "input_tokens": 2,
+    "output_tokens": 498
+  }
+}

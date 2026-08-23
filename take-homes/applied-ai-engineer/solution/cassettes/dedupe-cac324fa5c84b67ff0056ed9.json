@@ -1,0 +1,21 @@
+{
+  "_user_preview": "## New report\ntype: Bug\ntitle: Admin search serves stale results for ~10 minutes after team renames and member moves\nproblem: After renaming a team or moving members in the admin panel, search returns nothing for the new team name and continues to show moved people under their old (now deleted) department for roughly five to ten minutes before self-correcting. The edit screen confirms \"saved\" whil",
+  "data": {
+    "confidence": 0.9,
+    "match_key": "BB-0003",
+    "reason": "Same defect: same trigger (team rename / member move in admin panel), same failure mode (search serves pre-edit state \u2014 new team name returns nothing, moved people still filed under the old team) and same ~10-minute self-correcting window. Only the reporting customer and reorg scale differ (~40 people over three weeks vs ~60 in two days), which is a second customer describing the tracked defect in their own words. Devon's ask for a manual 're-sync'/'rebuild index' button is a fallback remedy for that same lag, not a separate defect \u2014 it disappears if BB-0003 is fixed, and the UI-signal ask is likewise part of fixing/surfacing the same indexing delay. Distinct from PROJ-131, which is scoped to newly invited accounts never appearing until the next day's build rather than existing members' edits going stale for minutes. Minor hesitation: BB-0003's description does not explicitly name the missing-pending-indicator or the manual re-sync request, so if the team wants the enablement/UI work tracked separately it can be added as a sub-task on BB-0003 rather than a new ticket.",
+    "verdict": "duplicate"
+  },
+  "model": "claude-opus-5",
+  "pipeline_version": "1.4.0",
+  "provider": "claude_cli",
+  "purpose": "dedupe",
+  "raw_text": "{\"verdict\":\"duplicate\",\"match_key\":\"BB-0003\",\"confidence\":0.9,\"reason\":\"Same defect: same trigger (team rename / member move in admin panel), same failure mode (search serves pre-edit state \u2014 new team name returns nothing, moved people still filed under the old team) and same ~10-minute self-correcting window. Only the reporting customer and reorg scale differ (~40 people over three weeks vs ~60 in two days), which is a second customer describing the tracked defect in their own words. Devon's ask for a manual 're-sync'/'rebuild index' button is a fallback remedy for that same lag, not a separate defect \u2014 it disappears if BB-0003 is fixed, and the UI-signal ask is likewise part of fixing/surfacing the same indexing delay. Distinct from PROJ-131, which is scoped to newly invited accounts never appearing until the next day's build rather than existing members' edits going stale for minutes. Minor hesitation: BB-0003's description does not explicitly name the missing-pending-indicator or the manual re-sync request, so if the team wants the enablement/UI work tracked separately it can be added as a sub-task on BB-0003 rather than a new ticket.\"}",
+  "usage": {
+    "cache_creation_input_tokens": 3540,
+    "cache_read_input_tokens": 13015,
+    "cost_usd": 0.0536735,
+    "input_tokens": 2,
+    "output_tokens": 399
+  }
+}

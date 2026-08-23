@@ -1,0 +1,21 @@
+{
+  "_user_preview": "## New report\ntype: Feature\ntitle: No session-completed webhook to push participation into Cornerstone LMS\nproblem: Ridgeway's Cornerstone LMS is the system of record for training compliance (auditors, OSHA, corporate), and BetterBark session participation has to be re-keyed there by hand every month after a manual export. The customer's integrations engineer specified the remedy precisely: emit a",
+  "data": {
+    "confidence": 0.93,
+    "match_key": null,
+    "reason": "The request is for a session-completed webhook/event (member ID + completion timestamp) to push participation data into an external LMS. Neither tracked issue covers it: BB-0002 is SAML group-to-role mapping for SSO provisioning, and BB-0006 is a pull-style JSON API for audit-log events consumed by a SIEM \u2014 a different subsystem (security audit events, not training participation), a different integration direction (polled query API vs. pushed event), and a different consumer. Building BB-0006 would not emit session-completed events or resolve Ridgeway's manual Cornerstone re-keying. Only shared traits are 'integration' and 'manual export is error-prone,' which is topic overlap, not the same defect.",
+    "verdict": "new"
+  },
+  "model": "claude-opus-5",
+  "pipeline_version": "1.4.0",
+  "provider": "claude_cli",
+  "purpose": "dedupe",
+  "raw_text": "{\"verdict\":\"new\",\"match_key\":null,\"confidence\":0.93,\"reason\":\"The request is for a session-completed webhook/event (member ID + completion timestamp) to push participation data into an external LMS. Neither tracked issue covers it: BB-0002 is SAML group-to-role mapping for SSO provisioning, and BB-0006 is a pull-style JSON API for audit-log events consumed by a SIEM \u2014 a different subsystem (security audit events, not training participation), a different integration direction (polled query API vs. pushed event), and a different consumer. Building BB-0006 would not emit session-completed events or resolve Ridgeway's manual Cornerstone re-keying. Only shared traits are 'integration' and 'manual export is error-prone,' which is topic overlap, not the same defect.\"}",
+  "usage": {
+    "cache_creation_input_tokens": 3402,
+    "cache_read_input_tokens": 13015,
+    "cost_usd": 0.0488115,
+    "input_tokens": 2,
+    "output_tokens": 265
+  }
+}

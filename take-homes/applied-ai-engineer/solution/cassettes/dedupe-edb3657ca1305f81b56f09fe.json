@@ -1,0 +1,21 @@
+{
+  "_user_preview": "## New report\ntype: Feature\ntitle: SAML group-to-role mapping still outstanding (carried over from prior call)\nproblem: The customer re-raised the SAML group-to-role mapping request first made on Wednesday's call, describing it as still open and the biggest of their three outstanding items, alongside the audit API and the login loop. She asked that it be kept as a separate ticket from the audit-lo",
+  "data": {
+    "confidence": 0.95,
+    "match_key": "BB-0002",
+    "reason": "The new report is the customer re-raising the same SAML group-to-role mapping request already tracked as BB-0002 \u2014 same subsystem (SAML/SSO provisioning), same underlying gap (IdP groups not mapped to BetterBark roles), and same September 400-seat rollout driver. No new requirement detail was given; the only new content is a process ask that it stay a separate ticket from the audit-log API (BB-0006), which is already satisfied by BB-0002 existing independently. Fixing BB-0002 resolves this report.",
+    "verdict": "duplicate"
+  },
+  "model": "claude-opus-5",
+  "pipeline_version": "1.4.0",
+  "provider": "claude_cli",
+  "purpose": "dedupe",
+  "raw_text": "{\"verdict\":\"duplicate\",\"match_key\":\"BB-0002\",\"confidence\":0.95,\"reason\":\"The new report is the customer re-raising the same SAML group-to-role mapping request already tracked as BB-0002 \u2014 same subsystem (SAML/SSO provisioning), same underlying gap (IdP groups not mapped to BetterBark roles), and same September 400-seat rollout driver. No new requirement detail was given; the only new content is a process ask that it stay a separate ticket from the audit-log API (BB-0006), which is already satisfied by BB-0002 existing independently. Fixing BB-0002 resolves this report.\"}",
+  "usage": {
+    "cache_creation_input_tokens": 3288,
+    "cache_read_input_tokens": 13015,
+    "cost_usd": 0.046235500000000006,
+    "input_tokens": 2,
+    "output_tokens": 211
+  }
+}

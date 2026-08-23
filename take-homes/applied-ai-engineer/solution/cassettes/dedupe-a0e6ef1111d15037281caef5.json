@@ -1,0 +1,21 @@
+{
+  "_user_preview": "## New report\ntype: Bug\ntitle: Scheduled/emailed PDF reports render timestamps in UTC instead of workspace timezone (Pacific)\nproblem: The weekly scheduled report is emailed at an odd hour and the timestamps printed inside it are shifted about seven hours ahead of Pacific, consistent with UTC rendering, while the live in-app dashboard shows correct times. Directors read session times against the s",
+  "data": {
+    "confidence": 0.93,
+    "match_key": "PROJ-101",
+    "reason": "Same defect: scheduled report timestamps rendered in UTC rather than the workspace timezone, with the customer seeing a ~7-hour offset consistent with Pacific-to-UTC. PROJ-101's description explicitly covers non-UTC workspaces and names the emailed PDF as an affected surface, which is exactly the surface the customer reports. The customer noting the live in-app dashboard looks correct does not make this distinct \u2014 PROJ-101 scopes the bug to scheduled reports (emailed PDF plus in-app schedule view), not the live dashboard, so fixing PROJ-101 resolves this report. The odd delivery hour is a symptom of the same timezone mishandling rather than a separate trigger.",
+    "verdict": "duplicate"
+  },
+  "model": "claude-opus-5",
+  "pipeline_version": "1.4.0",
+  "provider": "claude_cli",
+  "purpose": "dedupe",
+  "raw_text": "{\"verdict\":\"duplicate\",\"match_key\":\"PROJ-101\",\"confidence\":0.93,\"reason\":\"Same defect: scheduled report timestamps rendered in UTC rather than the workspace timezone, with the customer seeing a ~7-hour offset consistent with Pacific-to-UTC. PROJ-101's description explicitly covers non-UTC workspaces and names the emailed PDF as an affected surface, which is exactly the surface the customer reports. The customer noting the live in-app dashboard looks correct does not make this distinct \u2014 PROJ-101 scopes the bug to scheduled reports (emailed PDF plus in-app schedule view), not the live dashboard, so fixing PROJ-101 resolves this report. The odd delivery hour is a symptom of the same timezone mishandling rather than a separate trigger.\"}",
+  "usage": {
+    "cache_creation_input_tokens": 3365,
+    "cache_read_input_tokens": 13015,
+    "cost_usd": 0.04867149999999999,
+    "input_tokens": 2,
+    "output_tokens": 277
+  }
+}

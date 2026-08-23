@@ -1,0 +1,21 @@
+{
+  "_user_preview": "## New report\ntype: Bug\ntitle: Azure AD users hit an infinite app\u2194IdP redirect loop after a network password change\nproblem: After a user rotates their network password on Atlas's side and then opens the BetterBark app, the app redirects them to Azure AD, the IdP authenticates them successfully, returns them to the app, and the app immediately bounces them back to the IdP \u2014 indefinitely, so they n",
+  "data": {
+    "confidence": 0.95,
+    "match_key": null,
+    "reason": "The only tracked issue, BB-0002, is a feature request about SAML group-to-role mapping \u2014 SSO authentication succeeds there and the defect is that users land as basic members needing manual promotion. The new report is an authentication-flow defect: a post-password-rotation stale-cookie state causes an infinite app\u2194IdP redirect loop that blocks access entirely. Different trigger (network password rotation vs. group provisioning), different failure mode (unreachable app vs. wrong role after successful login), and different subsystem (session/cookie handling vs. role provisioning). Implementing group-to-role mapping would not resolve the redirect loop. Shared '400 users at full rollout' context and SSO/Azure AD vocabulary are coincidental, not evidence of the same defect.",
+    "verdict": "new"
+  },
+  "model": "claude-opus-5",
+  "pipeline_version": "1.4.0",
+  "provider": "claude_cli",
+  "purpose": "dedupe",
+  "raw_text": "{\"verdict\":\"new\",\"match_key\":null,\"confidence\":0.95,\"reason\":\"The only tracked issue, BB-0002, is a feature request about SAML group-to-role mapping \u2014 SSO authentication succeeds there and the defect is that users land as basic members needing manual promotion. The new report is an authentication-flow defect: a post-password-rotation stale-cookie state causes an infinite app\u2194IdP redirect loop that blocks access entirely. Different trigger (network password rotation vs. group provisioning), different failure mode (unreachable app vs. wrong role after successful login), and different subsystem (session/cookie handling vs. role provisioning). Implementing group-to-role mapping would not resolve the redirect loop. Shared '400 users at full rollout' context and SSO/Azure AD vocabulary are coincidental, not evidence of the same defect.\"}",
+  "usage": {
+    "cache_creation_input_tokens": 3177,
+    "cache_read_input_tokens": 13015,
+    "cost_usd": 0.046877499999999996,
+    "input_tokens": 2,
+    "output_tokens": 285
+  }
+}

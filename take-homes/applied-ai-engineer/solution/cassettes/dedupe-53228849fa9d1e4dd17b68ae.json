@@ -1,0 +1,21 @@
+{
+  "_user_preview": "## New report\ntype: Bug\ntitle: Search index serves stale results for ~10 minutes after team renames or member moves\nproblem: After renaming a team or moving a member in the admin panel, search continues to return the pre-edit state for roughly ten minutes before self-correcting with no user action. Searching the new team name returns nothing, and moved people still appear filed under their old tea",
+  "data": {
+    "confidence": 0.92,
+    "match_key": null,
+    "reason": "PROJ-131 is scoped to newly created accounts never entering the index until the next day's build, and its description explicitly states existing members' search entries update normally on profile changes \u2014 the opposite of this report, where existing teams/members are indexed but serve a stale prior state for ~10 minutes after an edit before self-correcting. Different trigger (invite creation vs. rename/move edit), different failure mode (absent until next-day rebuild vs. stale-then-auto-correcting propagation lag), and fixing PROJ-131's invite indexing would not resolve the edit-propagation delay. PROJ-118 (PDF export) is unrelated.",
+    "verdict": "new"
+  },
+  "model": "claude-opus-5",
+  "pipeline_version": "1.4.0",
+  "provider": "claude_cli",
+  "purpose": "dedupe",
+  "raw_text": "{\"verdict\":\"new\",\"match_key\":null,\"confidence\":0.92,\"reason\":\"PROJ-131 is scoped to newly created accounts never entering the index until the next day's build, and its description explicitly states existing members' search entries update normally on profile changes \u2014 the opposite of this report, where existing teams/members are indexed but serve a stale prior state for ~10 minutes after an edit before self-correcting. Different trigger (invite creation vs. rename/move edit), different failure mode (absent until next-day rebuild vs. stale-then-auto-correcting propagation lag), and fixing PROJ-131's invite indexing would not resolve the edit-propagation delay. PROJ-118 (PDF export) is unrelated.\"}",
+  "usage": {
+    "cache_creation_input_tokens": 3142,
+    "cache_read_input_tokens": 13015,
+    "cost_usd": 0.0486145,
+    "input_tokens": 2,
+    "output_tokens": 368
+  }
+}

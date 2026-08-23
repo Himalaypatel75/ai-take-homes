@@ -1,0 +1,21 @@
+{
+  "_user_preview": "## New report\ntype: Bug\ntitle: Profile links in notification emails truncate at apostrophes in member names, landing users on a 404\nproblem: When a member whose name contains an apostrophe (e.g. Maria O'Brien) receives a notification email such as a session reminder, the embedded profile link is cut off at the apostrophe character \u2014 the URL ends at \"/maria-o\" and everything after it is dropped, so",
+  "data": {
+    "confidence": 0.95,
+    "match_key": null,
+    "reason": "The only tracked issue (BB-0004) is a cosmetic copy error \u2014 the vendor's name misspelled as \"BetterBrak\" in confirmation email footers, explicitly described as breaking nothing functionally. The new report is a functional URL-generation/encoding defect: apostrophes in member names truncate profile links in notification emails, sending 31 members to 404s on every notification. Different subsystem (link/slug generation vs. static footer copy), different failure mode (dead links blocking engagement vs. a harmless typo), and different email type. Fixing BB-0004's spelling would not resolve the broken links.",
+    "verdict": "new"
+  },
+  "model": "claude-opus-5",
+  "pipeline_version": "1.4.0",
+  "provider": "claude_cli",
+  "purpose": "dedupe",
+  "raw_text": "{\"verdict\":\"new\",\"match_key\":null,\"confidence\":0.95,\"reason\":\"The only tracked issue (BB-0004) is a cosmetic copy error \u2014 the vendor's name misspelled as \\\"BetterBrak\\\" in confirmation email footers, explicitly described as breaking nothing functionally. The new report is a functional URL-generation/encoding defect: apostrophes in member names truncate profile links in notification emails, sending 31 members to 404s on every notification. Different subsystem (link/slug generation vs. static footer copy), different failure mode (dead links blocking engagement vs. a harmless typo), and different email type. Fixing BB-0004's spelling would not resolve the broken links.\"}",
+  "usage": {
+    "cache_creation_input_tokens": 3187,
+    "cache_read_input_tokens": 13015,
+    "cost_usd": 0.0456915,
+    "input_tokens": 2,
+    "output_tokens": 232
+  }
+}

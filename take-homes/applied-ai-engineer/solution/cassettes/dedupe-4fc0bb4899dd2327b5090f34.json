@@ -1,0 +1,21 @@
+{
+  "_user_preview": "## New report\ntype: Feature\ntitle: No SAML group-to-role mapping; every SSO user lands as basic member and must be promoted by hand\nproblem: SSO authenticates correctly, but all users are provisioned as basic members regardless of their IdP group membership, so an admin must manually promote each person into the correct role \u2014 roughly 400 users at full rollout. The customer wants IdP groups (finan",
+  "data": {
+    "confidence": 0.95,
+    "match_key": null,
+    "reason": "The only tracked issue, PROJ-089, is a shipped admin login-history view (who logged in, when, from which IdP/IP) \u2014 a read-only audit surface. The new report asks for SAML group-to-role mapping with re-evaluation on every login, i.e. provisioning/authorization logic in a different subsystem. Fixing or enabling PROJ-089 would not stop users from landing as basic members, so it is neither a duplicate nor a shipped answer.",
+    "verdict": "new"
+  },
+  "model": "claude-opus-5",
+  "pipeline_version": "1.4.0",
+  "provider": "claude_cli",
+  "purpose": "dedupe",
+  "raw_text": "{\"verdict\":\"new\",\"match_key\":null,\"confidence\":0.95,\"reason\":\"The only tracked issue, PROJ-089, is a shipped admin login-history view (who logged in, when, from which IdP/IP) \u2014 a read-only audit surface. The new report asks for SAML group-to-role mapping with re-evaluation on every login, i.e. provisioning/authorization logic in a different subsystem. Fixing or enabling PROJ-089 would not stop users from landing as basic members, so it is neither a duplicate nor a shipped answer.\"}",
+  "usage": {
+    "cache_creation_input_tokens": 2971,
+    "cache_read_input_tokens": 13015,
+    "cost_usd": 0.042112500000000004,
+    "input_tokens": 2,
+    "output_tokens": 182
+  }
+}
