@@ -1,0 +1,21 @@
+{
+  "_user_preview": "## New report\ntype: Bug\ntitle: Android app crashes on launch after latest update; users never reach login\nproblem: Warehouse employees on Android who installed the most recent app update see a splash screen and then get dumped back to the home screen before the login screen loads. Android users who have not updated and all iOS users are unaffected, so the update is the clear trigger. About a dozen",
+  "data": {
+    "confidence": 0.82,
+    "match_key": "PROJ-110",
+    "reason": "Same trigger (installing the latest Android app update, PROJ-110's 4.2 release), same failure mode (process dies on launch at the splash screen before the login screen renders), same platform scoping (Android-only, iOS and non-updated Android users unaffected). Fixing PROJ-110's crash-on-open regression would resolve these warehouse users' reports. The new report describes it as affecting everyone who updated while PROJ-110 calls it intermittent and device/OS-version dependent, but that is a severity/scope refinement of the same defect \u2014 the customer only sees the subset of their Android fleet that updated and reported in \u2014 not a different bug; the new report should be attached to PROJ-110 as additional impact evidence (seasonal-hire onboarding, ~3x silent drop-off) rather than filed separately.",
+    "verdict": "duplicate"
+  },
+  "model": "claude-opus-5",
+  "pipeline_version": "1.4.0",
+  "provider": "claude_cli",
+  "purpose": "dedupe",
+  "raw_text": "{\"verdict\":\"duplicate\",\"match_key\":\"PROJ-110\",\"confidence\":0.82,\"reason\":\"Same trigger (installing the latest Android app update, PROJ-110's 4.2 release), same failure mode (process dies on launch at the splash screen before the login screen renders), same platform scoping (Android-only, iOS and non-updated Android users unaffected). Fixing PROJ-110's crash-on-open regression would resolve these warehouse users' reports. The new report describes it as affecting everyone who updated while PROJ-110 calls it intermittent and device/OS-version dependent, but that is a severity/scope refinement of the same defect \u2014 the customer only sees the subset of their Android fleet that updated and reported in \u2014 not a different bug; the new report should be attached to PROJ-110 as additional impact evidence (seasonal-hire onboarding, ~3x silent drop-off) rather than filed separately.\"}",
+  "usage": {
+    "cache_creation_input_tokens": 3043,
+    "cache_read_input_tokens": 13015,
+    "cost_usd": 0.0528985,
+    "input_tokens": 2,
+    "output_tokens": 583
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "_user_preview": "## New report\ntype: Bug\ntitle: Usage dashboard \"active members\" summary card disagrees with its own per-team breakdown (280 vs 412)\nproblem: On the usage dashboard, the headline \"active members\" card shows 280 while the per-team breakdown directly below it on the same page and load totals 412, matching the customer's admin panel. It started roughly a week and a half before the call; the two agreed",
+  "data": {
+    "confidence": 0.95,
+    "match_key": null,
+    "reason": "The only tracked issue, PROJ-118, is a feature request for one-click PDF export of the team engagement view \u2014 a different subsystem and a different kind of ask entirely. The new report is a data-correctness defect: the usage dashboard's headline \"active members\" card (280) disagrees with the per-team breakdown rendered on the same page and load (412, matching the customer's admin panel), a regression that began roughly a week and a half ago. Shipping PDF export would not fix the wrong aggregate number; it would simply export the wrong number into the deck. No tracked issue covers the summary-card aggregation defect, so this needs its own ticket.",
+    "verdict": "new"
+  },
+  "model": "claude-opus-5",
+  "pipeline_version": "1.4.0",
+  "provider": "claude_cli",
+  "purpose": "dedupe",
+  "raw_text": "{\"verdict\":\"new\",\"match_key\":null,\"confidence\":0.95,\"reason\":\"The only tracked issue, PROJ-118, is a feature request for one-click PDF export of the team engagement view \u2014 a different subsystem and a different kind of ask entirely. The new report is a data-correctness defect: the usage dashboard's headline \\\"active members\\\" card (280) disagrees with the per-team breakdown rendered on the same page and load (412, matching the customer's admin panel), a regression that began roughly a week and a half ago. Shipping PDF export would not fix the wrong aggregate number; it would simply export the wrong number into the deck. No tracked issue covers the summary-card aggregation defect, so this needs its own ticket.\"}",
+  "usage": {
+    "cache_creation_input_tokens": 3015,
+    "cache_read_input_tokens": 13015,
+    "cost_usd": 0.0439825,
+    "input_tokens": 2,
+    "output_tokens": 238
+  }
+}

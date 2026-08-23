@@ -1,0 +1,21 @@
+{
+  "_user_preview": "## New report\ntype: Bug\ntitle: Webhook events intermittently delivered twice; customer asks for idempotency keys to dedupe deterministically\nproblem: Vanta Retail consumes BetterBark webhooks (session events, membership changes) into their internal data platform, and their engineering team observes the same event occasionally delivered twice, with no predictable pattern. Their pipeline catches mos",
+  "data": {
+    "confidence": 0.93,
+    "match_key": "PROJ-087",
+    "reason": "Same defect (intermittent duplicate outbound webhook deliveries) and same failure mode as PROJ-087, which is already In Progress. The requested remedy \u2014 idempotency keys on the payload \u2014 is explicitly named in PROJ-087's description as what customers are asking for, so it falls inside the tracked issue's scope rather than warranting a separate ticket; this is a new customer (Vanta Retail) describing the known problem in their own words.",
+    "verdict": "duplicate"
+  },
+  "model": "claude-opus-5",
+  "pipeline_version": "1.4.0",
+  "provider": "claude_cli",
+  "purpose": "dedupe",
+  "raw_text": "{\"verdict\":\"duplicate\",\"match_key\":\"PROJ-087\",\"confidence\":0.93,\"reason\":\"Same defect (intermittent duplicate outbound webhook deliveries) and same failure mode as PROJ-087, which is already In Progress. The requested remedy \u2014 idempotency keys on the payload \u2014 is explicitly named in PROJ-087's description as what customers are asking for, so it falls inside the tracked issue's scope rather than warranting a separate ticket; this is a new customer (Vanta Retail) describing the known problem in their own words.\"}",
+  "usage": {
+    "cache_creation_input_tokens": 3020,
+    "cache_read_input_tokens": 13015,
+    "cost_usd": 0.0426165,
+    "input_tokens": 2,
+    "output_tokens": 182
+  }
+}
