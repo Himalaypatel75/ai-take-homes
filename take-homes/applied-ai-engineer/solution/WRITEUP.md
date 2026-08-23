@@ -168,6 +168,45 @@ label-independent; there I expect precision to hold better than recall, since
 the disposition gates are strict, so the likelier failure is quietly dropping a
 real issue — which is what the drift monitor watches for.
 
+### Full corpus: all 140 calls
+
+```
+transcripts   140 processed, 0 failed
+candidates    560 proposed by the model  (4.0 per call)
+decisions     47 new · 35 corroborate · 6 quarantined · 472 rejected
+evidence      0 drops — every quote on all 47 tickets matched EXACTLY
+rates         new/call 0.336 · errors 0.0%
+```
+
+Three things I read off this rather than the dev-set score.
+
+**The filter is doing the work.** 560 candidates became 82 actionable outcomes
+— 85% were rejected, and the trace says why: 228 not-product (pricing, renewals,
+competitor chatter, CSM report pulls), 62 raised by internal staff, 55 resolved
+on the call, 54 too vague to action, 38 retracted by the customer, 22 user
+error. Those are the categories the brief means by "without filing garbage", and
+each one is greppable.
+
+**Zero evidence drops across 47 tickets** is the number I trust most. Every
+quote attached to every ticket was found *verbatim* in an `[EXTERNAL]` line —
+no fuzzy matches, no hallucinated citations, nothing dropped. That check is
+label-independent, so unlike precision and recall it means exactly as much on
+the 125 held-out calls as on the dev set.
+
+**Clustering generalises.** 8 of the 47 tickets carry more than one call. The
+dev set only names one cross-call cluster; the corpus has a video-freeze bug
+reported independently by four different accounts and three more three-account
+clusters. Without the sequential phase-2 ordering those would have been ~13
+separate tickets.
+
+For the reviewer: 73 of the 88 queued items are marked low-risk and sweepable,
+15 need a real look. That is the ratio the review design is built around.
+
+I have not hand-graded the 125 held-out calls, so I am claiming no precision
+number there — only that the failure *shape* is what I predicted: the
+disposition gates are strict, so the likelier error is a quiet miss than a
+fabricated ticket.
+
 ### Stability: measured, and the first measurement was wrong
 
 Three independent cold-start passes: **22/22 on every pass**, precision/recall/F1

@@ -143,5 +143,10 @@ on every pass, with zero variance in precision, recall and F1. The decisions are
 stable even though the wording is not — which is why the assertions are claims
 about actions and targets, never about text.
 
+Across the **full 140-call corpus**: 140 processed, 0 failed, 560 candidates →
+47 new tickets, 35 corroborations, 6 quarantined, 472 rejected with a traced
+reason. **Zero evidence drops** — every quote on every filed ticket matched
+verbatim in an `[EXTERNAL]` line. 8 tickets cluster more than one account.
+
 See [`WRITEUP.md`](WRITEUP.md) for what the eval catches, what would slip
 through, and the stability measurement that was wrong the first time.
