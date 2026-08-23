@@ -1,0 +1,15 @@
+# The pipeline runs on the Python standard library alone.
+#
+# The only optional dependency is the Anthropic SDK, needed for the
+# `anthropic` provider (the production path). Without it the pipeline falls
+# back to the `claude_cli` provider, which shells out to the local Claude Code
+# CLI and needs no API key at all — so a clean checkout runs end to end with
+# nothing installed.
+#
+#   pip install -r requirements.txt      # enables --provider anthropic
+#
+anthropic==1.5.0
+
+# Tests run under the stdlib runner (`python -m unittest discover -s tests`).
+# pytest is optional and only buys nicer output.
+pytest==9.0.3
